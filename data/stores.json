@@ -1,0 +1,26 @@
+{
+  "seattle": {
+    "name": "Ridgeline Coffee · Seattle",
+    "items": [
+      {"itemId": "cascade-espresso", "name": "Cascade Espresso Blend", "description": "Dark chocolate, molasses and toasted almond. 12 oz whole bean.", "category": "Beans", "price": 18.50, "rating": 4.8, "image": "cascade-espresso.jpg"},
+      {"itemId": "ethiopia-yirgacheffe", "name": "Ethiopia Yirgacheffe", "description": "Single origin, light roast with jasmine and lemon notes. 12 oz.", "category": "Beans", "price": 21.00, "rating": 4.9, "image": "ethiopia-yirgacheffe.jpg"},
+      {"itemId": "rainier-decaf", "name": "Rainier Swiss Water Decaf", "description": "Medium roast, caramel and red apple. Chemical-free decaf. 12 oz.", "category": "Beans", "price": 17.00, "rating": 4.4, "image": "rainier-decaf.jpg"},
+      {"itemId": "stoneware-mug", "name": "Ridgeline Stoneware Mug", "description": "Hand-glazed 14 oz mug made in the Pacific Northwest.", "category": "Gear", "price": 24.00, "rating": 4.7, "image": "stoneware-mug.jpg"},
+      {"itemId": "pour-over-kit", "name": "Pour-Over Starter Kit", "description": "Ceramic dripper, 100 filters and a gooseneck-friendly guide.", "category": "Gear", "price": 39.00, "rating": 4.6, "image": "pour-over-kit.jpg"},
+      {"itemId": "burr-grinder", "name": "Hand Burr Grinder", "description": "Stainless conical burrs with 40 grind settings.", "category": "Gear", "price": 64.00, "rating": 4.5, "image": "burr-grinder.jpg"},
+      {"itemId": "cold-brew-pack", "name": "Cold Brew Pack (4)", "description": "Pre-portioned coarse grind bags. Steep overnight, no mess.", "category": "Beans", "price": 15.00, "rating": 4.3, "image": "cold-brew-pack.jpg"}
+    ]
+  },
+  "portland": {
+    "name": "Ridgeline Coffee · Portland",
+    "items": [
+      {"itemId": "cascade-espresso", "name": "Cascade Espresso Blend", "description": "Dark chocolate, molasses and toasted almond. 12 oz whole bean.", "category": "Beans", "price": 18.00, "rating": 4.7, "image": "cascade-espresso.jpg"},
+      {"itemId": "colombia-huila", "name": "Colombia Huila", "description": "Medium roast with brown sugar, cherry and a silky body. 12 oz.", "category": "Beans", "price": 19.50, "rating": 4.8, "image": "colombia-huila.jpg"},
+      {"itemId": "hood-river-house", "name": "Hood River House Blend", "description": "Our everyday drip coffee: balanced, nutty, smooth. 2 lb bag.", "category": "Beans", "price": 32.00, "rating": 4.5, "image": "hood-river-house.jpg"},
+      {"itemId": "stoneware-mug", "name": "Ridgeline Stoneware Mug", "description": "Hand-glazed 14 oz mug made in the Pacific Northwest.", "category": "Gear", "price": 24.00, "rating": 4.6, "image": "stoneware-mug.jpg"},
+      {"itemId": "french-press", "name": "Glass French Press", "description": "34 oz borosilicate press with a double steel filter.", "category": "Gear", "price": 34.00, "rating": 4.4, "image": "french-press.jpg"},
+      {"itemId": "travel-tumbler", "name": "Insulated Travel Tumbler", "description": "16 oz, keeps coffee hot for 6 hours. Leak-proof lid.", "category": "Gear", "price": 28.00, "rating": 4.6, "image": "travel-tumbler.jpg"},
+      {"itemId": "maple-latte-syrup", "name": "Maple Latte Syrup", "description": "Small-batch syrup made with Oregon maple. 250 ml.", "category": "Pantry", "price": 12.00, "rating": 4.2, "image": "maple-latte-syrup.jpg"}
+    ]
+  }
+}
