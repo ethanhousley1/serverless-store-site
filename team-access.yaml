@@ -1,66 +1,20 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
-  Read-only AWS console access for teammates on the store-site project.
-  All changes ship through GitHub Actions, so teammates can look at every part
-  of the deployment (stack, S3, Lambda + logs, API Gateway, DynamoDB, CloudFront)
-  but cannot change anything. Add IAM users to the StoreSiteViewers group.
+  Full (administrator) AWS console access for teammates on the store-site project.
+  Add each teammate as an IAM user in the StoreSiteAdmins group.
+  Note: AdministratorAccess covers the whole AWS account, not just this project.
 
 Resources:
-  ViewersGroup:
+  AdminsGroup:
     Type: AWS::IAM::Group
     Properties:
-      GroupName: StoreSiteViewers
+      GroupName: StoreSiteAdmins
       ManagedPolicyArns:
-        - arn:aws:iam::aws:policy/IAMUserChangePassword   # lets them set their own password on first sign-in
-      Policies:
-        - PolicyName: store-site-read-only
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Sid: ConsoleReadOnlyForProjectServices
-                Effect: Allow
-                Action:
-                  - cloudformation:Describe*
-                  - cloudformation:List*
-                  - cloudformation:Get*
-                  - lambda:Get*
-                  - lambda:List*
-                  - apigateway:GET
-                  - dynamodb:Describe*
-                  - dynamodb:List*
-                  - cloudfront:Get*
-                  - cloudfront:List*
-                  - s3:ListAllMyBuckets
-                  - s3:GetBucketLocation
-                  - acm:Describe*
-                  - acm:List*
-                  - logs:Describe*
-                  - logs:Get*
-                  - logs:FilterLogEvents
-                  - logs:StartQuery
-                  - logs:GetQueryResults
-                  - cloudwatch:Get*
-                  - cloudwatch:List*
-                  - cloudwatch:Describe*
-                  - iam:GetRole
-                  - iam:ListRoles
-                  - iam:ListAttachedRolePolicies
-                  - iam:ListRolePolicies
-                  - iam:GetRolePolicy
-                Resource: '*'
-              - Sid: ReadStoreSiteTable
-                Effect: Allow
-                Action: [dynamodb:GetItem, dynamodb:Query, dynamodb:Scan, dynamodb:BatchGetItem]
-                Resource: !Sub 'arn:aws:dynamodb:${AWS::Region}:${AWS::AccountId}:table/store-site-*'
-              - Sid: ReadStoreSiteBuckets
-                Effect: Allow
-                Action: [s3:ListBucket, s3:GetObject, s3:GetBucket*]
-                Resource:
-                  - arn:aws:s3:::store-site-*
-                  - arn:aws:s3:::store-site-*/*
+        - arn:aws:iam::aws:policy/AdministratorAccess
+        - arn:aws:iam::aws:policy/IAMUserChangePassword   # set own password on first sign-in
 
 Outputs:
   GroupName:
-    Value: !Ref ViewersGroup
+    Value: !Ref AdminsGroup
   ConsoleSignInUrl:
     Value: !Sub 'https://${AWS::AccountId}.signin.aws.amazon.com/console'
