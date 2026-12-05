@@ -12,7 +12,7 @@
 | `data/stores.json` | Seed data: stores and their items (name, price, rating, image file) |
 | `scripts/seed.py` | Uploads images to S3 and writes items to DynamoDB with the image's CloudFront URL |
 | `frontend/` | Static site: `index.html`, `app.js`, `styles.css`, `config.js` (generated at deploy), `images/` |
-| `.github/workflows/deploy.yml` | CI/CD: on push to `main`, `sam deploy` → seed → sync front end → CloudFront invalidation, using Learner Lab session credentials stored as repo secrets |
+| `.github/workflows/deploy.yml` | CI/CD: on push to `main`, `sam deploy` → seed → sync front end → CloudFront invalidation, using GitHub OIDC to assume an AWS role (`pipeline-role.yaml`), so no AWS keys are stored in GitHub |
 
 ## DynamoDB key design
 - Partition key `storeId` (e.g. `kyoto`), sort key `itemId` (e.g. `item-001`).

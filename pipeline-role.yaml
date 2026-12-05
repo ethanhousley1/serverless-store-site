@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: One-time bootstrap - lets GitHub Actions in this repo deploy via OIDC (no stored AWS keys).
+Parameters:
+  Repo:
+    Type: String
+    Default: ethanhousley1/serverless-store-site
+Resources:
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: github-deploy-serverless-store-site
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: !Ref GitHubOidc }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub 'repo:${Repo}:ref:refs/heads/main'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/PowerUserAccess   # CloudFormation, S3, Lambda, DynamoDB, CloudFront, API Gateway
+      Policies:
+        - PolicyName: lambda-role-management
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [iam:CreateRole, iam:DeleteRole, iam:GetRole, iam:PassRole, iam:AttachRolePolicy,
+                         iam:DetachRolePolicy, iam:PutRolePolicy, iam:DeleteRolePolicy, iam:GetRolePolicy, iam:TagRole, iam:UntagRole]
+                Resource: !Sub 'arn:aws:iam::${AWS::AccountId}:role/store-site-*'
+Outputs:
+  DeployRoleArn:
+    Value: !GetAtt DeployRole.Arn
