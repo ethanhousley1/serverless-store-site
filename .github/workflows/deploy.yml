@@ -27,12 +27,20 @@ jobs:
           aws-region: ${{ env.AWS_REGION }}
 
       - name: Build and deploy infrastructure (SAM)
+        env:
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+          CERT_ARN: ${{ vars.CERT_ARN }}
+          LAMBDA_ROLE_ARN: ${{ vars.LAMBDA_ROLE_ARN }}
         run: |
           sam build
+          # SAM rejects empty overrides like "DomainName=", so only pass the ones that are set.
+          overrides=()
+          [ -n "$DOMAIN_NAME" ]     && overrides+=("DomainName=$DOMAIN_NAME")
+          [ -n "$CERT_ARN" ]        && overrides+=("CertificateArn=$CERT_ARN")
+          [ -n "$LAMBDA_ROLE_ARN" ] && overrides+=("LambdaRoleArn=$LAMBDA_ROLE_ARN")
+          [ ${#overrides[@]} -gt 0 ] && overrides=(--parameter-overrides "${overrides[@]}")
           sam deploy --stack-name $STACK_NAME --resolve-s3 --capabilities CAPABILITY_IAM \
-            --no-confirm-changeset --no-fail-on-empty-changeset \
-            --parameter-overrides DomainName="${{ vars.DOMAIN_NAME }}" CertificateArn="${{ vars.CERT_ARN }}" \
-              LambdaRoleArn="${{ vars.LAMBDA_ROLE_ARN }}"
+            --no-confirm-changeset --no-fail-on-empty-changeset "${overrides[@]}"
 
       - name: Read stack outputs
         id: out
