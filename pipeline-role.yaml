@@ -3,7 +3,10 @@ Description: One-time bootstrap - lets GitHub Actions in this repo deploy via OI
 Parameters:
   Repo:
     Type: String
-    Default: ethanhousley1/serverless-store-site
+    # GitHub now issues OIDC tokens with an "immutable subject": owner and repo carry their
+    # numeric IDs (owner@id/repo@id), so the plain owner/repo form never matches.
+    # Check with: gh api repos/<owner>/<repo>/actions/oidc/customization/sub
+    Default: ethanhousley1@180490947/serverless-store-site@1484158064
 Resources:
   GitHubOidc:
     Type: AWS::IAM::OIDCProvider
