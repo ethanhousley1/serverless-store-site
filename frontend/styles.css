@@ -10,3 +10,4 @@ main{max-width:1100px;margin:0 auto;padding:2rem}h1{margin:0 0 .25rem}.status{co
 .body{padding:.9rem 1rem 1.1rem}.body h2{font-size:1.05rem;margin:0 0 .35rem}.body p{color:var(--muted);font-size:.9rem;margin:0 0 .6rem}
 .meta{display:flex;justify-content:space-between;align-items:center}.price{font-weight:700}.rating{color:#e0a100}
 footer{text-align:center;color:var(--muted);font-size:.8rem;padding:2rem}
+footer .credits{color:var(--ink);font-size:.9rem;margin-bottom:.35rem}
